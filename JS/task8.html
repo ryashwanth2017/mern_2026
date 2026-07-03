@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <li class="list">Stars</li>
+    <li class="list">Planets</li>
+    <li class="list">Galaxy</li>
+    <li class="list">Sun</li>
+    <script>
+        const list=document.querySelectorAll('.list');
+        list.forEach(function (e){
+            e.addEventListener("click",function(){
+                e.style.color='red';
+            });
+        });
+    </script>
+</body>
+</html>

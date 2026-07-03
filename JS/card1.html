@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>API Card Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: white;
+      padding: 30px;
+    }
+
+    .card {
+      width: 350px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      border: 2px solid blue;
+    }
+
+    .card h2 {
+      margin: 0;
+      color: blue;
+      font-size: 22px;
+    }
+
+    .card p {
+      margin-top: 10px;
+      color: #333;
+      font-size: 15px;
+      line-height: 22px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="container"></div>
+
+  <script>
+    let container = document.getElementById("container");
+
+    function getData() {
+      fetch("https://jsonplaceholder.typicode.com/posts/1")
+        .then((res) => res.json())
+        .then((data) => {
+          container.innerHTML = `
+            <div class="card">
+              <h2>${data.title}</h2>
+              <p>${data.body}</p>
+            </div>
+          `;
+        })
+        .catch((error) => {
+          container.innerHTML = "<p>Failed to load data</p>";
+          console.log("Error:", error);
+        });
+    }
+
+    // Call the function
+    getData();
+  </script>
+
+</body>
+</html>

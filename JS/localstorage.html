@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="input">
+    <button id="btn">Save</button>
+    <p id="output"></p>
+    <script>
+        const btn=document.querySelector("#btn");
+        const input=document.querySelector('#input');
+        const output=document.querySelector('output');
+        
+        btn.addEventListener("click", function(){
+            localStorage.setItem('name',input.value);
+            // output.textContent="Saved!";
+        });
+    </script>
+</body>
+</html>

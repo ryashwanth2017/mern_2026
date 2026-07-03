@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+</head>
+<body>
+
+  <input type="text" id="input" placeholder="Enter something">
+  <button id="btn">Submit</button>
+  <p id="para"></p>
+
+  <script>
+    let input = document.getElementById("input");
+    let button = document.getElementById("btn");
+    let para = document.getElementById("para");
+    button.addEventListener("click", function(){
+      para.innerText = input.value;
+    });
+  </script>
+
+</body>
+</html>

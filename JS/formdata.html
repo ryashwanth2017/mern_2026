@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="form">
+        <input type="text" id="name">
+        <button type="submit">Submit</button>
+    </form>
+    <script>
+        const form=document.querySelector('#form');
+        const nameInput=document.querySelector('#name');
+        form.addEventListener('submit',function(e){
+            e.preventDefault();
+            if(nameInput.value==='admin'){
+                alert("Login Success");
+            }
+            else{
+                alert('Invalid Credentials');
+            }
+            
+        })
+    </script>
+</body>
+</html>

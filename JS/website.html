@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily News</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: white;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+      background-color: navy;
+      color: white;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px;
+      background-color: lightgray;
+      flex-wrap: wrap;
+    }
+
+    nav button {
+      padding: 10px 15px;
+      border: none;
+      background-color: darkblue;
+      color: white;
+      border-radius: 5px;
+    }
+
+    nav button:hover {
+      background-color: black;
+    }
+
+    .search-box {
+      text-align: center;
+      margin: 15px;
+    }
+
+    .search-box input {
+      width: 60%;
+      padding: 10px;
+      border: 1px solid gray;
+      border-radius: 5px;
+    }
+
+    .news-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .news-card {
+      background-color: whitesmoke;
+      border: 1px solid lightgray;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .news-card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+    }
+
+    .news-content {
+      padding: 15px;
+    }
+
+    .news-content h3 {
+      margin: 0;
+      color: darkred;
+    }
+
+    .news-content p {
+      font-size: 14px;
+      color: black;
+      margin-top: 10px;
+    }
+
+    .news-content span {
+      font-size: 12px;
+      color: gray;
+      display: block;
+      margin-top: 8px;
+    }
+
+    .read-more-btn {
+      margin-top: 12px;
+      padding: 8px 12px;
+      border: none;
+      background-color: darkblue;
+      color: white;
+      border-radius: 5px;
+    }
+
+    .read-more-btn:hover {
+      background-color: black;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Daily News</h1>
+    <p>Your quick news update</p>
+  </header>
+
+  <nav>
+    <button id="allBtn">All</button>
+    <button id="sportsBtn">Sports</button>
+    <button id="techBtn">Technology</button>
+    <button id="businessBtn">Business</button>
+  </nav>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search news..." />
+  </div>
+
+  <main class="news-container" id="newsContainer"></main>
+
+  <script>
+    let newsData = [
+      {
+        title: "India wins thrilling cricket match",
+        description: "India defeated Australia in a close match with an amazing final over.",
+        category: "sports",
+        image: "https://picsum.photos/id/1011/400/200",
+        link: "https://www.bbc.com/sport"
+      },
+      {
+        title: "New AI technology released",
+        description: "A new AI tool has been launched which can help developers build apps faster.",
+        category: "technology",
+        image: "https://picsum.photos/id/180/400/200",
+        link: "https://www.techcrunch.com"
+      },
+      {
+        title: "Stock market hits record high",
+        description: "Sensex and Nifty reached record highs due to strong investor confidence.",
+        category: "business",
+        image: "https://picsum.photos/id/1056/400/200",
+        link: "https://www.moneycontrol.com"
+      },
+      {
+        title: "Football championship begins",
+        description: "The national football championship begins today with 20 teams participating.",
+        category: "sports",
+        image: "https://picsum.photos/id/1025/400/200",
+        link: "https://www.espn.com"
+      },
+      {
+        title: "Smartphones with new features launched",
+        description: "Top brands released new phones with better cameras and longer battery life.",
+        category: "technology",
+        image: "https://picsum.photos/id/1/400/200",
+        link: "https://www.gsmarena.com"
+      }
+    ];
+
+    let currentCategory = "all";
+
+    let container = document.getElementById("newsContainer");
+    let searchInput = document.getElementById("searchInput");
+
+    function displayNews(newsList) {
+      container.innerHTML = "";
+
+      if (newsList.length === 0) {
+        let msg = document.createElement("h2");
+        msg.textContent = "No news found";
+        container.appendChild(msg);
+        return;
+      }
+
+      newsList.forEach((news) => {
+        let card = document.createElement("div");
+        card.classList.add("news-card");
+
+        let img = document.createElement("img");
+        img.src = news.image;
+        img.alt = news.title;
+
+        let content = document.createElement("div");
+        content.classList.add("news-content");
+
+        let title = document.createElement("h3");
+        title.textContent = news.title;
+
+        let desc = document.createElement("p");
+        desc.textContent = news.description;
+
+        let category = document.createElement("span");
+        category.textContent = "Category: " + news.category.toUpperCase();
+
+        let btn = document.createElement("button");
+        btn.textContent = "Read More";
+        btn.classList.add("read-more-btn");
+
+        btn.addEventListener("click", function () {
+          window.open(news.link, "_blank");
+        });
+
+        content.appendChild(title);
+        content.appendChild(desc);
+        content.appendChild(category);
+        content.appendChild(btn);
+
+        card.appendChild(img);
+        card.appendChild(content);
+
+        container.appendChild(card);
+      });
+    }
+
+    function filterNews(category) {
+      currentCategory = category;
+      searchNews();
+    }
+
+    function searchNews() {
+      let inputValue = searchInput.value.toLowerCase();
+
+      let filtered = newsData.filter((news) => {
+        let matchText =
+          news.title.toLowerCase().includes(inputValue) ||
+          news.description.toLowerCase().includes(inputValue);
+
+        let matchCategory =
+          currentCategory === "all" || news.category === currentCategory;
+
+        return matchText && matchCategory;
+      });
+
+      displayNews(filtered);
+    }
+
+    document.getElementById("allBtn").addEventListener("click", () => filterNews("all"));
+    document.getElementById("sportsBtn").addEventListener("click", () => filterNews("sports"));
+    document.getElementById("techBtn").addEventListener("click", () => filterNews("technology"));
+    document.getElementById("businessBtn").addEventListener("click", () => filterNews("business"));
+
+    searchInput.addEventListener("keyup", searchNews);
+
+    displayNews(newsData);
+  </script>
+
+</body>
+</html>

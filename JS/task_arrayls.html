@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="btn">Add Task</button>
+    <ul id="output"></ul>
+    <script>
+        let input=document.querySelector('#input');
+        let btn=document.querySelector('#btn');
+        let list=document.querySelector('#output');
+        let tasks=['Buy Milk','Study JS','Exercise'];
+        localStorage.setItem("tasks",JSON.stringify(tasks));
+        const storedTasks=JSON.parse(localStorage.getItem('tasks'));
+        console.log(storedTasks);
+       btn.addEventListener("click",function(){
+        output.textContent=localStorage.getItem('tasks');
+       });
+
+        
+    </script>
+</body>
+</html>

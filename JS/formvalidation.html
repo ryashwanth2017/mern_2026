@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Form</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background-color: skyblue;
+    }
+
+    .container {
+      width: 400px;
+      margin: 80px auto;
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    input {
+      width: 360px;
+      padding: 10px;
+      margin: 10px;
+      border: 1px solid black;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: green;
+      color: white;
+      border: none;
+      font-size: 16px;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background-color: darkgreen;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>Registration Form</h2>
+
+    <form id="regForm">
+      <input type="text" id="name" placeholder="Enter Name">
+      <input type="email" id="email" placeholder="Enter Email">
+      <input type="password" id="password" placeholder="Enter Password">
+      <input type="number" id="age" placeholder="Enter Age">
+      <input type="text" id="city" placeholder="Enter City">
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    let form = document.getElementById("regForm");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault(); // stops page reload
+
+      let name = document.getElementById("name").value;
+      let email = document.getElementById("email").value;
+      let password = document.getElementById("password").value;
+      let age = document.getElementById("age").value;
+      let city = document.getElementById("city").value;
+
+
+      // validation using alert
+      if (name === "") {
+        alert("Please enter your Name");
+        return;
+      }
+
+      if (email === "") {
+        alert("Please enter your Email");
+        return;
+      }
+
+      if (password === "") {
+        alert("Please enter your Password");
+        return;
+      }
+
+      console.log("Name:", name);
+      console.log("Email:", email);
+      console.log("Password:", password);
+      console.log("Age:", age);
+      console.log("City:", city);
+    });
+  </script>
+
+</body>
+</html>

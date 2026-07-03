@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="container"></div>
+    <script>
+        //get data
+        const container=document.querySelector('#container');
+        async function getData(){
+            const res=await fetch("https://jsonplaceholder.typicode.com/posts");
+            const data=await res.json();
+            data.slice(0,5).forEach(function(item){
+                container.innerHTML+=`<p>${item.title}</p>`;
+            });
+        }
+        getData();
+    </script>
+</body>
+</html>

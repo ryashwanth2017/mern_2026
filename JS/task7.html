@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="input" placeholder="Enter something">
+    <button id="btn">Submit</button>
+    <div class="box">Preview</div>
+
+  <script>
+    let input = document.querySelector('#input');
+    let btn=document.querySelector('#btn');
+    let box=document.querySelector('.box');
+    btn.addEventListener("click", function(){
+      box.style.backgroundColor = input.value;
+    });
+  </script>
+</body>
+</html>
